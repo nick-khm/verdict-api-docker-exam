@@ -19,6 +19,9 @@ services:
         condition: service_healthy
     environment:
       QDRANT_URL: ${QDRANT_URL:?QDRANT_URL is required}
+      HF_HOME: ${HF_HOME:-/home/appuser/.cache/huggingface}
+    volumes:
+      - hf-cache:${HF_HOME:-/home/appuser/.cache/huggingface}
     secrets:
       - verdict_api_key
     networks:
@@ -51,6 +54,7 @@ networks:
 volumes:
   qdrant-storage:
   test-storage:
+  hf-cache:
 
 secrets:
   verdict_api_key:
