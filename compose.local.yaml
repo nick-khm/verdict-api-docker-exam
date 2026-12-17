@@ -18,7 +18,7 @@ services:
       qdrant:
         condition: service_healthy
     environment:
-      QDRANT_URL: http://qdrant:6333
+      QDRANT_URL: ${QDRANT_URL:?QDRANT_URL is required}
     secrets:
       - verdict_api_key
     networks:
@@ -35,8 +35,8 @@ services:
       api:
         condition: service_healthy
     environment:
-      API_URL: http://api:8000
-      REPORT_FILE: /reports/report.txt
+      API_URL: ${API_URL:?API_URL is required}
+      REPORT_FILE: ${REPORT_FILE:-/reports/report.txt}
     secrets:
       - verdict_api_key
     networks:
