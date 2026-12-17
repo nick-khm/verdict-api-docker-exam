@@ -16,6 +16,12 @@ jobs:
       - name: Init .env
         run: cp .env.example .env
 
+      - name: Generer le secret de test
+        run: |
+          mkdir -p secrets
+          openssl rand -hex 32 > secrets/verdict_api_key
+          chmod 644 secrets/verdict_api_key
+
       - name: Construire l'image
         run: docker build -t verdict-api:ci .
 
