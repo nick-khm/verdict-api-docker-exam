@@ -1,5 +1,7 @@
 # Choix techniques — Verdict API
 
+Pour l'installation et le démarrage du projet, voir le [README.md](./README.md).
+
 ## Construction
 
 - `python:3.12-slim-bookworm` : compromis entre taille et compatibilité.

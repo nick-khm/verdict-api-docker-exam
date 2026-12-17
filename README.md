@@ -1,3 +1,77 @@
+## Installation et utilisation
+
+### 1. Configuration
+
+Créer le fichier de configuration :
+
+```bash
+cp .env.example .env
+```
+
+Variables d'environnement :
+
+| Variable | Obligatoire | Description |
+|---|---|---|
+| `QDRANT_URL` | Oui | Adresse de Qdrant (`http://qdrant:6333`) |
+| `API_URL` | Pour les tests | Adresse de l'API (`http://api:8000`) |
+| `HF_HOME` | Non | Répertoire du cache Hugging Face |
+| `REPORT_FILE` | Pour le rapport | Chemin du rapport (`/reports/report.txt`) |
+
+### 2. Génération du secret
+
+```bash
+mkdir -p secrets
+openssl rand -hex 32 > secrets/verdict_api_key
+chmod 644 secrets/verdict_api_key
+```
+
+La clé est montée en lecture seule dans les conteneurs `api` et `tests`, via Docker Secrets :
+
+`/run/secrets/verdict_api_key`
+
+### 3. Démarrage de l'application
+
+```bash
+docker compose up -d --build
+```
+
+Vérifier le healthcheck de l'API :
+
+```bash
+docker compose exec api curl -f http://localhost:8000/health
+```
+
+### 4. Exécution des tests
+
+```bash
+docker compose --profile test run --rm --build tests
+```
+
+### 5. Consultation et récupération du rapport
+
+Afficher le rapport :
+
+```bash
+docker compose run --rm --no-deps \
+  --entrypoint cat tests /reports/report.txt
+```
+
+### 7. Arrêt et nettoyage
+
+Arrêter les services en conservant les données :
+
+```bash
+docker compose down
+```
+
+Supprimer également les volumes et leurs données :
+
+```bash
+docker compose down -v
+```
+
+---
+
 # verdict-api - Docker Module Exam / Examen du module Docker
 
 <!-- Language selection / Onglets de langue -->
