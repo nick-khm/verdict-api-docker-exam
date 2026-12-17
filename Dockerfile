@@ -31,6 +31,9 @@ RUN groupadd --gid 10001 appgroup \
                --shell /usr/sbin/nologin \
                appuser
 
+RUN mkdir -p /home/appuser/.cache/huggingface \
+    && chown -R appuser:appgroup /home/appuser/.cache
+
 WORKDIR /app
 
 COPY --from=build --chown=appuser:appuser /app /app
