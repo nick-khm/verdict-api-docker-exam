@@ -11,6 +11,7 @@ compose*.yaml
 .ruff_cache
 tests/
 scripts/
+secrets/
 build-prebuilt/
 *.md
 .env
